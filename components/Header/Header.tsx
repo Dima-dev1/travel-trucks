@@ -5,7 +5,7 @@ import HeaderNavigation from "./HeaderNavigation";
 export default function Header() {
   return (
     <header className="h-18 border-b border-gray-light bg-inputs">
-      <div className="relative mx-auto flex h-full w-full max-w-page items-center px-8 lg:px-16">
+      <div className="relative mx-auto flex h-full w-full max-w-page items-center px-8 max-md:px-6 lg:px-16">
         <Link
           href="/"
           className="inline-flex items-center"

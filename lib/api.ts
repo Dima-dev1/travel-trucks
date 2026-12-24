@@ -11,6 +11,7 @@ import type {
 
 const api = axios.create({
   baseURL: "https://campers-api.goit.study",
+  timeout: 15_000,
 });
 
 export async function getCampers(
@@ -35,9 +36,12 @@ export async function getCamperById(
   camperId: string,
   signal?: AbortSignal,
 ): Promise<CamperDetails> {
-  const response = await api.get<CamperDetails>(`/campers/${camperId}`, {
-    signal,
-  });
+  const response = await api.get<CamperDetails>(
+    `/campers/${encodeURIComponent(camperId)}`,
+    {
+      signal,
+    },
+  );
   return response.data;
 }
 
@@ -46,7 +50,7 @@ export async function getCamperReviews(
   signal?: AbortSignal,
 ): Promise<CamperReview[]> {
   const response = await api.get<CamperReview[]>(
-    `/campers/${camperId}/reviews`,
+    `/campers/${encodeURIComponent(camperId)}/reviews`,
     { signal },
   );
   return response.data;
@@ -57,7 +61,7 @@ export async function createBookingRequest(
   booking: BookingRequest,
 ): Promise<BookingResponse> {
   const response = await api.post<BookingResponse>(
-    `/campers/${camperId}/booking-requests`,
+    `/campers/${encodeURIComponent(camperId)}/booking-requests`,
     booking,
   );
   return response.data;

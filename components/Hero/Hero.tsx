@@ -19,10 +19,10 @@ export default function Hero() {
       />
       <div className="relative z-10 mx-auto flex h-full w-full max-w-page items-center px-8 lg:px-16">
         <div className="max-w-180">
-          <h1 className="whitespace-nowrap text-5xl leading-[1.15] font-semibold tracking-tight">
+          <h1 className="whitespace-nowrap text-5xl leading-[1.15] font-semibold tracking-tight max-md:text-4xl max-md:whitespace-normal">
             Campers of your dreams
           </h1>
-          <p className="mt-2 text-2xl leading-[1.33] font-semibold text-white">
+          <p className="mt-2 text-2xl leading-[1.33] font-semibold text-white max-md:text-xl">
             You can find everything you want in our catalog
           </p>
           <ButtonLink

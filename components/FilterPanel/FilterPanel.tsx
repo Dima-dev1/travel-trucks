@@ -162,6 +162,13 @@ export default function FilterPanel({
                           className="size-4 accent-main"
                           name={key}
                           onChange={() => handleSelection(key, value)}
+                          onClick={() => {
+                            // A selected radio sends no change event, so a
+                            // second click clears it here.
+                            if (draftFilters[key] === value) {
+                              handleSelection(key, value);
+                            }
+                          }}
                           type="radio"
                           value={value}
                         />
