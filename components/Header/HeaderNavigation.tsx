@@ -9,7 +9,7 @@ export default function HeaderNavigation() {
   return (
     <nav
       aria-label="Main navigation"
-      className="absolute left-1/2 flex -translate-x-1/2 items-center gap-8"
+      className="absolute left-1/2 flex -translate-x-1/2 items-center gap-8 max-md:static max-md:ml-auto max-md:translate-x-0 max-md:gap-5"
     >
       {[
         { href: "/", label: "Home" },

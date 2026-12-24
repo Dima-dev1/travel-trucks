@@ -22,7 +22,7 @@ export default function CamperList({
     return (
       <section
         aria-label="Camper search results"
-        className="flex min-h-96 flex-1 flex-col items-center justify-center gap-3"
+        className="flex min-h-96 flex-1 max-lg:w-full flex-col items-center justify-center gap-3"
       >
         <Loader label="Loading campers" size="lg" />
         <p className="text-sm text-text">Loading campers...</p>
@@ -34,7 +34,7 @@ export default function CamperList({
     return (
       <section
         aria-label="Camper search results"
-        className="flex min-h-96 flex-1 flex-col items-center justify-center gap-4 text-center"
+        className="flex min-h-96 flex-1 max-lg:w-full flex-col items-center justify-center gap-4 text-center"
       >
         <p className="text-lg text-text">
           We couldn&apos;t load campers. Please try again.
@@ -58,7 +58,7 @@ export default function CamperList({
       <section
         aria-label="Camper search results"
         aria-busy={isPlaceholderData}
-        className="relative flex min-h-[598px] flex-1 rounded-2xl bg-inputs"
+        className="relative flex min-h-[598px] flex-1 max-lg:w-full rounded-2xl bg-inputs"
       >
         <div
           className={`flex flex-1 flex-col items-center justify-center gap-4 px-8 py-10 text-center ${
@@ -107,7 +107,7 @@ export default function CamperList({
     <section
       aria-label="Camper search results"
       aria-busy={isPlaceholderData}
-      className="relative min-w-0 flex-1"
+      className="relative min-w-0 flex-1 max-lg:w-full"
     >
       <div
         className={`flex flex-col gap-8 ${isPlaceholderData ? "opacity-60" : ""}`}

@@ -1,6 +1,6 @@
 import axios from "axios";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, unstable_rethrow } from "next/navigation";
 import { cache } from "react";
 import CamperDescription from "@/components/CamperDescription/CamperDescription";
 import CamperGallery from "@/components/CamperGallery/CamperGallery";
@@ -13,7 +13,12 @@ type CamperPageProps = {
   params: Promise<{ camperId: string }>;
 };
 
-const getCamper = cache((camperId: string) => getCamperById(camperId));
+const getCamper = cache(async (camperId: string) => {
+  const camper = await getCamperById(camperId);
+  // "/catalog/filters" is another address of the API, not a camper.
+  if (camper.id !== camperId) notFound();
+  return camper;
+});
 
 const isNotFoundError = (error: unknown) =>
   axios.isAxiosError(error) && error.response?.status === 404;
@@ -43,6 +48,8 @@ export async function generateMetadata({
       }),
     };
   } catch (error) {
+    unstable_rethrow(error);
+
     if (isNotFoundError(error)) {
       return {
         title: "Camper not found",
@@ -62,6 +69,7 @@ export default async function CamperPage({ params }: CamperPageProps) {
   ]);
 
   if (camperResult.status === "rejected") {
+    unstable_rethrow(camperResult.reason);
     if (isNotFoundError(camperResult.reason)) notFound();
 
     throw camperResult.reason;
